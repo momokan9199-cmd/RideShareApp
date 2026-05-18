@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RideShareApp.HomePage"
+             Title="Nearby Rides"
+             BackgroundColor="#F2F4F6">
+
+    <VerticalStackLayout Spacing="10" Padding="10">
+
+        <!-- GPS Location Display -->
+        <Label x:Name="CurrentLocationLabel" Text="Getting location..." FontSize="14"/>
+
+        <Label Text="Nearby Rides" FontSize="18" FontAttributes="Bold"/>
+
+        <CollectionView x:Name="RidesCollectionView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="{Binding Route}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Time}  |  Seats: {Binding Seats} · {Binding Driver}" FontSize="12" TextColor="Gray"/>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Join" WidthRequest="60" Clicked="OnJoinClicked"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RideShareApp.PublishPage"
+             Title="Publish Ride"
+             BackgroundColor="#F2F4F6">
+
+    <VerticalStackLayout Spacing="15" Padding="20">
+
+        <Label Text="Publish New Ride" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+        <!-- GPS 上车点（静态演示） -->
+        <Frame BorderColor="Gray" Padding="10">
+            <VerticalStackLayout>
+                <Label Text="🚩 Pickup Location (GPS Auto)" FontSize="14" TextColor="Gray"/>
+                <Label Text="South Gate, Tech Building" FontSize="16" FontAttributes="Bold"/>
+                <Label Text="Based on current GPS" FontSize="10" TextColor="Blue"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- 目的地输入框，加了 x:Name -->
+        <Entry x:Name="DestinationEntry" Placeholder="Destination (e.g., South Dorm)" />
+
+        <!-- 时间选择器，加了 x:Name -->
+        <Picker x:Name="TimePicker" Title="Departure Time">
+            <Picker.Items>
+                <x:String>Today 17:00</x:String>
+                <x:String>Today 17:30</x:String>
+                <x:String>Today 18:00</x:String>
+                <x:String>Tomorrow 08:00</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <!-- 座位数选择，加了 x:Name -->
+        <Label Text="Available Seats:" />
+        <Stepper x:Name="SeatsStepper" Minimum="1" Maximum="4" Value="1" />
+        <Label x:Name="SeatsLabel" Text="Seats: 1" />
+
+        <!-- 发布按钮，绑定了 Clicked 事件 -->
+        <Button Text="Publish Ride" BackgroundColor="#2563EB" TextColor="White" CornerRadius="30" HeightRequest="50" Clicked="OnPublishClicked"/>
+
+    </VerticalStackLayout>
+</ContentPage>
